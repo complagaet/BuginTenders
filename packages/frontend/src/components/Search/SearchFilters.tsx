@@ -1,4 +1,3 @@
-import Input from '@/src/ui/Input';
 import Text from '@/src/ui/Text';
 import { useSearch } from '@/src/contexts/SearchContext';
 import { useEffect, useRef } from 'react';
@@ -54,11 +53,11 @@ export default function SearchFilters() {
                 overflow: 'hidden',
                 transition: 'height 0.3s, opacity 0.3s, gap 0.3s, margin 0.3s',
             }}
-            className="w-full gap-[16px] flex-col pl-[16px] pr-[16px]"
+            className="w-full gap-4 flex-col pl-4 pr-4"
         >
-            <div className="w-full min-h-[2px] bg-[#C6BDB4]"></div>
+            <div className="w-full min-h-0.5 bg-[#C6BDB4]"></div>
 
-            <BobatronContainer className="w-full h-fit flex items-center justify-center flex-col p-[16px] rounded-[16px] gap-[10px] bg-[#ffc0b6]">
+            <BobatronContainer className="w-full h-fit flex items-center justify-center flex-col p-4 rounded-2xl gap-2.5 bg-[#ffc0b6]">
                 <HeartCrack />
                 <Text as={`h2`} className={`${lora.className} text-center`}>
                     {t('text.filtersUnavailable')}

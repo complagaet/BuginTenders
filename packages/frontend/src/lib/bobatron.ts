@@ -61,11 +61,7 @@ const bobatronDeprecated = {
 const bobatron = {
     ...bobatronDeprecated,
 
-    toCSSbackground: (
-        path_ViewBox: PathViewBox,
-        color: string,
-        obj: HTMLElement
-    ): void => {
+    toCSSbackground: (path_ViewBox: PathViewBox, color: string, obj: HTMLElement): void => {
         const css = `
 		<svg xmlns="http://www.w3.org/2000/svg" viewBox="${path_ViewBox[1]}">
 			<path d="${path_ViewBox[0]}" fill="${color}"/>
@@ -83,10 +79,7 @@ const bobatron = {
             84 + y
         } ${91 + x} ${57 + y} Z`;
 
-        return path.replace(
-            /-?\d*\.?\d+/g,
-            (n) => `${parseFloat(n) * cornerMultiplier}`
-        );
+        return path.replace(/-?\d*\.?\d+/g, (n) => `${parseFloat(n) * cornerMultiplier}`);
     },
 
     applyClipPath: (path: string, obj: HTMLElement): void => {
@@ -103,19 +96,15 @@ const bobatron = {
     },
 
     scanner: (): void => {
-        Array.from(document.getElementsByClassName('bobatron')).forEach(
-            (el) => {
-                bobatron.apply(el as HTMLElement);
-            }
-        );
+        Array.from(document.getElementsByClassName('bobatron')).forEach((el) => {
+            bobatron.apply(el as HTMLElement);
+        });
     },
 
     calculateCornerMultiplier: (object: HTMLElement): number => {
         const cmAttr = object.getAttribute('Bt-CM');
         let cm: number;
-        const borderRadius = parseFloat(
-            window.getComputedStyle(object).borderRadius
-        );
+        const borderRadius = parseFloat(window.getComputedStyle(object).borderRadius);
 
         if (cmAttr !== null) {
             cm = Number(cmAttr);
@@ -136,20 +125,12 @@ const bobatron = {
             if (color) {
                 object.style.backgroundColor = '';
                 bobatron.toCSSbackground(
-                    bobatron.moveXY(
-                        object.offsetWidth,
-                        object.offsetHeight,
-                        cm
-                    ),
+                    bobatron.moveXY(object.offsetWidth, object.offsetHeight, cm),
                     color,
                     object
                 );
             } else {
-                const path = bobatron.makeClipPath(
-                    object.offsetWidth,
-                    object.offsetHeight,
-                    cm
-                );
+                const path = bobatron.makeClipPath(object.offsetWidth, object.offsetHeight, cm);
                 bobatron.applyClipPath(path, object);
             }
         } catch (e) {
@@ -163,9 +144,7 @@ const bobatron = {
             if (color) {
                 object.style.backgroundImage = '';
             } else {
-                object.style = bobatron.clearBobatronMasks(
-                    object.getAttribute('style') ?? ''
-                );
+                object.style = bobatron.clearBobatronMasks(object.getAttribute('style') ?? '');
             }
         } catch (e) {
             console.log(e);
@@ -173,23 +152,21 @@ const bobatron = {
     },
 
     clearAll: (): void => {
-        Array.from(document.getElementsByClassName('bobatron')).forEach(
-            (el) => {
-                const element = el as HTMLElement;
-                try {
-                    const color = element.getAttribute('Bt-Color');
-                    if (color) {
-                        element.style.backgroundImage = '';
-                    } else {
-                        element.style = bobatron.clearBobatronMasks(
-                            element.getAttribute('style') ?? ''
-                        );
-                    }
-                } catch (e) {
-                    console.log(e);
+        Array.from(document.getElementsByClassName('bobatron')).forEach((el) => {
+            const element = el as HTMLElement;
+            try {
+                const color = element.getAttribute('Bt-Color');
+                if (color) {
+                    element.style.backgroundImage = '';
+                } else {
+                    element.style = bobatron.clearBobatronMasks(
+                        element.getAttribute('style') ?? ''
+                    );
                 }
+            } catch (e) {
+                console.log(e);
             }
-        );
+        });
     },
 };
 

@@ -9,44 +9,56 @@ router.get('/search', async (req, res) => {
     try {
         const { q, limit = 48, offset = 0 } = req.query;
 
-        // Простая валидация
-        if (!q || typeof q !== 'string') {
+        // Простейшая валидация q
+        if (!q || typeof q !== 'string' || !q.trim()) {
             return res.status(400).json({
                 status: 'error',
-                message: 'Query parameter "q" is required',
+                message: 'Query parameter "q" is required and must be non-empty string',
             });
         }
 
-        // Приводим limit/offset к числу
-        const parsedLimit = Number(limit) || 48;
-        const parsedOffset = Number(offset) || 0;
+        // Приводим limit/offset к числу с минимальными ограничениями
+        const parsedLimit = Number(limit) > 0 ? Number(limit) : 48;
+        const parsedOffset = Number(offset) >= 0 ? Number(offset) : 0;
 
-        const url = `https://e-catalog.gov.kz/api/core/products/search/?limit=${parsedLimit}&offset=${parsedOffset}`;
+        // Ходим сразу на новый домен без редиректов
+        const url = `https://nct.gov.kz/api/core/products/search/?limit=${parsedLimit}&offset=${parsedOffset}`;
 
         const { data } = await axios.post(
             url,
             {
                 dict_attrs: [],
-                q,
+                q: q.trim(),
                 category_id: null,
                 is_social: null,
                 is_domestic: null,
             },
             {
-                timeout: 10000, // чтобы не висеть вечно
+                timeout: 10000,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
             }
         );
 
         return res.status(200).json({
             status: 'ok',
-            params: req.query,
+            params: {
+                q: q.trim(),
+                limit: parsedLimit,
+                offset: parsedOffset,
+            },
             response: data,
         });
     } catch (e) {
         console.error('Error in /search:', e?.message || e);
 
-        // Если это ошибка axios — можно вернуть чуть больше деталей
+        // Если это ошибка axios с ответом от апстрима
         if (e.response) {
+            console.error('Upstream status:', e.response.status);
+            console.error('Upstream data:', e.response.data);
+
             return res.status(e.response.status || 500).json({
                 status: 'error',
                 message: 'Upstream API error',
@@ -55,6 +67,7 @@ router.get('/search', async (req, res) => {
             });
         }
 
+        // Любая другая ошибка (таймаут, сеть и т.п.)
         return res.status(500).json({
             status: 'error',
             message: 'Internal server error',

@@ -22,7 +22,7 @@ export default function SearchBar() {
     return (
         <div className="w-full relative">
             <BTUnderlayContainer className="w-full h-16 rounded-2xl bg-white border">
-                <input 
+                <input
                     className={`
                         h-full w-full pl-4 z-0
                         font-bold text-[20px] text-black
@@ -30,14 +30,13 @@ export default function SearchBar() {
                     `}
                     placeholder={String(t(`placeholder.search.mode.${searchMode}`))}
                     value={searchQuery}
-                    onInput={(e: FormEvent<HTMLInputElement>) => setSearchQuery(e.currentTarget.value)}
+                    onInput={(e: FormEvent<HTMLInputElement>) =>
+                        setSearchQuery(e.currentTarget.value)
+                    }
                     onKeyDown={handleKeyDown}
                 />
             </BTUnderlayContainer>
-            <IconButton
-                onClick={() => performSearch()}
-                className="absolute top-4 right-4 z-1"
-            >
+            <IconButton onClick={() => performSearch()} className="absolute top-4 right-4 z-1">
                 <IconButtonFrame className="h-8! w-8!">
                     <img src="/icons/magnifier.svg" alt="search" />
                 </IconButtonFrame>

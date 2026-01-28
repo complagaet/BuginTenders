@@ -106,7 +106,7 @@ export default function SearchScreen() {
                 className={`
                     ${searchActive ? 'opacity-100' : 'opacity-0'}
                     ${scrolled ? 'pt-[calc(20px)]' : 'pt-[calc(16px+40px+16px)]'} 
-                    fixed top-0 left-0 w-full flex pl-[16px] pr-[16px] flex-col items-center gap-[16px] z-5
+                    fixed top-0 left-0 w-full flex pl-4 pr-4 flex-col items-center gap-4 z-5
                     transition[opacity] h-fit duration-300 
                 `}
                 style={{
@@ -115,26 +115,26 @@ export default function SearchScreen() {
                 }}
             >
                 <div
-                    className={`flex flex-col gap-[16px] w-full max-w-[620px] items-center transition-300`}
+                    className={`flex flex-col gap-4 w-full max-w-[620px] items-center transition-300`}
                 >
                     <Text
                         as={`h1`}
                         className={`
                             ${lora.className} 
                             ${searchActive ? '' : 'translate-y-[-100px]'} 
-                            ${scrolled ? '!translate-y-[-100px]' : ''} 
+                            ${scrolled ? 'translate-y-[-100px]!' : ''} 
                             duration-300`}
                     >
                         {t(`search.mode.${searchMode}`)}
                     </Text>
-                    <div className={`w-full flex flex-col gap-[10px]`}>
-                        <div className={`flex gap-[10px] w-full items-end justify-between`}>
+                    <div className={`w-full flex flex-col gap-2.5`}>
+                        <div className={`flex gap-2.5 w-full items-end justify-between`}>
                             <Button variant={'outline'} onClick={() => setSearchActive(false)}>
                                 <ArrowLeft size={20} />
                             </Button>
                             <SearchChips />
                         </div>
-                        <div ref={searchHeaderParkingRef} className={`w-full h-[64px]`}></div>
+                        <div ref={searchHeaderParkingRef} className={`w-full h-16`}></div>
                     </div>
                 </div>
             </div>
@@ -158,25 +158,25 @@ export default function SearchScreen() {
 
             <div
                 ref={searchScreenContainerRef}
-                className={`fixed top-0 left-0 w-full h-screen-fallback flex flex-col items-center justify-center duration-300 p-[16px]`}
+                className={`fixed top-0 left-0 w-full h-screen-fallback flex flex-col items-center justify-center duration-300 p-4`}
             >
-                <div className={`flex flex-col gap-[16px] w-full max-w-[620px] items-center`}>
+                <div className={`flex flex-col gap-4 w-full max-w-[620px] items-center`}>
                     <Text as={`h1`} className={`${lora.className} text-center`}>
                         {t('text.welcome')}
                     </Text>
                     <Text
                         as={`p`}
-                        className={`text-center duration-300 ${showFilters ? 'max-h-0 opacity-0 scale-95 mt-[-16px]' : 'max-h-[200px] opacity-100 scale-100'}`}
+                        className={`text-center duration-300 ${showFilters ? 'max-h-0 opacity-0 scale-95 -mt-4' : 'max-h-[200px] opacity-100 scale-100'}`}
                     >
                         {t('text.description')}
                     </Text>
 
-                    <div className={`w-full flex flex-col gap-[10px]`}>
+                    <div className={`w-full flex flex-col gap-2.5`}>
                         <SearchChips />
-                        <div ref={searchCenterParkingRef} className={`w-full h-[64px]`}></div>
+                        <div ref={searchCenterParkingRef} className={`w-full h-16`}></div>
                     </div>
 
-                    <div className={`flex w-full justify-between pl-[16px] pr-[16px]`}>
+                    <div className={`flex w-full justify-between pl-4 pr-4`}>
                         <SearchModeSelector />
 
                         <div

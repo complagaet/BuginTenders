@@ -58,12 +58,7 @@ export default function BTUnderlayContainer(props: any) {
     }, []);
 
     return (
-        <Tag
-            ref={ref}
-            onClick={props.onClick}
-            {...props}
-            className={`${props.className} relative`}
-        >
+        <Tag ref={ref} onClick={props.onClick} {...props} className={`${props.className} relative`}>
             <svg
                 className="absolute inset-0 pointer-events-none z-[-1]"
                 xmlns="http://www.w3.org/2000/svg"

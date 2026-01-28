@@ -42,9 +42,9 @@ export default function usePrompt() {
             visible: true,
             closable: true,
             content: (
-                <div className="w-full h-full flex flex-col items-center gap-[16px]">
-                    <div className="w-full h-full flex flex-col gap-[10px]">{content}</div>
-                    <div className="flex gap-[10px] w-full">
+                <div className="w-full h-full flex flex-col items-center gap-4">
+                    <div className="w-full h-full flex flex-col gap-2.5">{content}</div>
+                    <div className="flex gap-2.5 w-full">
                         <Button className="w-full" onClick={handleCancel}>
                             {t('text.cancel')}
                         </Button>

@@ -3,8 +3,6 @@
 import { useUI } from '@/src/contexts/UIContext';
 import React, { useEffect, useState } from 'react';
 
-import Image from 'next/image';
-
 export default function Overlay() {
     const { showOverlay, overlayLogo } = useUI();
 
@@ -73,9 +71,7 @@ export default function Overlay() {
                 />
             )}
 
-            <div
-                className={`${overlayTransition ? 'h-20' : 'h-0'} items-center duration-500 `}
-            >
+            <div className={`${overlayTransition ? 'h-20' : 'h-0'} items-center duration-500 `}>
                 <img
                     src={`/bugin-tenders.svg`}
                     alt={`Actomatic`}

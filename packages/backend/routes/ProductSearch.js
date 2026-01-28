@@ -37,7 +37,7 @@ router.get('/search', async (req, res) => {
                 timeout: 10000,
                 headers: {
                     'Content-Type': 'application/json',
-                    'Accept': 'application/json',
+                    Accept: 'application/json',
                 },
             }
         );

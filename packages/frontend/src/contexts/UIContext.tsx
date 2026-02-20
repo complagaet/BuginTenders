@@ -17,10 +17,11 @@ export interface ModalState {
 }
 
 export type logoTypes = 'bugintenders' | 'ertensabaq' | 'bugintenders+ertensabaq' | 'none';
+export type pageTypes = 'loading' | 'home' | 'auth';
 
 interface UIContextType {
-    page: string;
-    setPage: React.Dispatch<React.SetStateAction<string>>;
+    page: pageTypes;
+    setPage: React.Dispatch<React.SetStateAction<pageTypes>>;
     showOverlay: boolean;
     setShowOverlay: Dispatch<SetStateAction<boolean>>;
     overlayLogo: logoTypes;
@@ -44,7 +45,7 @@ interface UIProviderProps {
 }
 
 export default function UIProvider({ children }: UIProviderProps) {
-    const [page, setPage] = useState('loading');
+    const [page, setPage] = useState<pageTypes>('loading');
     const [showOverlay, setShowOverlay] = useState<boolean>(true);
     const [overlayLogo, setOverlayLogo] = useState<logoTypes>('none');
     const [modal, setModal] = useState<ModalState>({});

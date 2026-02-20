@@ -78,6 +78,7 @@ export default function SearchProvider({ children }: SearchProviderProps) {
     const [resultSuppliers, setResultSuppliers] = useState<Supplier[]>([]);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (searchMode === 'products') setShowFilters(false);
     }, [searchMode]);
 

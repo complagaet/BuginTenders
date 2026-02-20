@@ -4,9 +4,7 @@ import Text from '@/src/ui/Text';
 import Button from '@/src/ui/Button';
 import { SquareStar, ExternalLink } from 'lucide-react';
 import BobatronContainer from '@/src/ui/BobatronContainer';
-import React from 'react';
 import { useDictionary } from '@/src/contexts/DictionaryContext';
-import useRnuCheckModal from '@/src/hooks/useRnuCheckModal';
 
 interface Announce {
     announceId: number;
@@ -44,11 +42,11 @@ export default function AnnounceCard({ announce }: SupplierAnnounceCardProps) {
     const { t } = useDictionary();
 
     return (
-        <BobatronContainer className="flex flex-col bg-white p-[16px] w-[400px] grow-1 gap-[16px] rounded-[30px]">
-            <div className={`w-full flex items-center gap-[10px]`}>
+        <BobatronContainer className="flex flex-col bg-white p-4 w-[400px] grow gap-4 rounded-[30px]">
+            <div className={`w-full flex items-center gap-2.5`}>
                 <div className={`h-full`}>
                     <BobatronContainer
-                        className={`bg-[#F4ABFF] min-w-[40px] h-[40px] flex items-center justify-center rounded-[10px]`}
+                        className={`bg-[#F4ABFF] min-w-10 h-10 flex items-center justify-center rounded-[10px]`}
                     >
                         <SquareStar size={20} />
                     </BobatronContainer>
@@ -58,7 +56,7 @@ export default function AnnounceCard({ announce }: SupplierAnnounceCardProps) {
                 </Text>
             </div>
 
-            <div className={`flex flex-col gap-[10px] h-full`}>
+            <div className={`flex flex-col gap-2.5 h-full`}>
                 <Text as="p">
                     <b>{t('text.customer')}:</b> {announce.organizer}
                 </Text>
@@ -77,7 +75,7 @@ export default function AnnounceCard({ announce }: SupplierAnnounceCardProps) {
                 </Text>
             </div>
 
-            <div className={`flex flex-col gap-[10px]`}>
+            <div className={`flex flex-col gap-2.5`}>
                 <a href={`https://goszakup.gov.kz${announce.href}`} target="_blank">
                     <Button variant="custom" className="bg-[#CED0FF] hover:bg-[#B0B4FF] w-full">
                         <ExternalLink size={20} />

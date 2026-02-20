@@ -8,6 +8,7 @@ import UIProvider from '@/src/contexts/UIContext';
 import React from 'react';
 import Modal from '@/src/components/Modal';
 import Overlay from '@/src/components/Overlay';
+import AuthProvider from '../contexts/AuthContext';
 
 export const metadata: Metadata = {
     title: 'Bügın’ Tenders',
@@ -45,21 +46,23 @@ export default function RootLayout({
     return (
         <html lang="kk">
             <UIProvider>
-                <DictionaryProvider>
-                    <SearchProvider>
-                        <body
-                            className={`
-                                ${inter.className}
-                                antialiased bg-[#EBE7E5] p-4 h-dvh h-screen-fallback relative
-                            `}
-                        >
-                            <Header />
-                            {children}
-                            <Modal />
-                            <Overlay />
-                        </body>
-                    </SearchProvider>
-                </DictionaryProvider>
+                <AuthProvider>
+                    <DictionaryProvider>
+                        <SearchProvider>
+                            <body
+                                className={`
+                                    ${inter.className}
+                                    antialiased bg-[#EBE7E5] p-4 h-dvh h-screen-fallback relative
+                                `}
+                            >
+                                <Header />
+                                {children}
+                                <Modal />
+                                <Overlay />
+                            </body>
+                        </SearchProvider>
+                    </DictionaryProvider>
+                </AuthProvider>
             </UIProvider>
         </html>
     );

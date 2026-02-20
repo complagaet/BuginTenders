@@ -1,14 +1,6 @@
 'use client';
 
-import React, {
-    createContext,
-    useContext,
-    useState,
-    useMemo,
-    useLayoutEffect,
-    ReactNode,
-    JSX,
-} from 'react';
+import React, { createContext, useContext, useState, useLayoutEffect, ReactNode, JSX } from 'react';
 
 import ru from '@/src/locales/ru.json';
 import kk from '@/src/locales/kk.json';
@@ -44,6 +36,7 @@ export default function DictionaryProvider({ children }: DictionaryProviderProps
     useLayoutEffect(() => {
         const savedLanguage = localStorage.getItem('language') as Lang | null;
         if (savedLanguage && langList.includes(savedLanguage)) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setLang(savedLanguage);
         } else {
             localStorage.setItem('language', lang);
@@ -67,7 +60,7 @@ export default function DictionaryProvider({ children }: DictionaryProviderProps
         ));
     };
 
-    const value = useMemo(() => ({ lang, setLang, langList, setAndSaveLang, t }), [lang]);
+    const value = { lang, setLang, langList, setAndSaveLang, t };
 
     return <DictionaryContext.Provider value={value}>{children}</DictionaryContext.Provider>;
 }

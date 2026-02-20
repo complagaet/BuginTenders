@@ -124,11 +124,11 @@ export default function DropdownSelector(props) {
                     transform: `translateX(-${gap}px)`,
                     ...underlayStyles,
                 }}
-                className={`absolute bg-[#fff6] opacity-0 rounded-[20px] ${underlay ? '' : '!hidden'}`}
+                className={`absolute bg-[#fff6] opacity-0 rounded-[20px] ${underlay ? '' : 'hidden!'}`}
             ></BobatronContainer>
 
             <div
-                className={`flex items-center gap-[4px] z-3`}
+                className={`flex items-center gap-1 z-3`}
                 ref={selectedChildrenRef}
                 onClick={() => toggleOpen()}
             >

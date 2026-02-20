@@ -22,10 +22,7 @@ export default function HeightWrapper({ children, className = '' }: HeightWrappe
     }, []);
 
     return (
-        <div
-            ref={ref}
-            className={`w-full h-full flex flex-col gap-[10px] overflow-auto ${className}`}
-        >
+        <div ref={ref} className={`w-full h-full flex flex-col gap-2.5 overflow-auto ${className}`}>
             <div className={`w-full h-full ${ready ? 'flex' : 'hidden'}`}>{children}</div>
         </div>
     );
